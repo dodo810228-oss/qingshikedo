@@ -8,6 +8,10 @@ v1 → v2 修正：
 - 金流手續費預設轉嫁商家（Fresha/Booksy 皆向商家收處理費）；另提供「平台吸收」敏感度。
 - 訂單拆成：平台帶來的新客訂單（marketplace）vs 商家自有回頭客透過 App 預約（免抽成或低抽成）。
 - 比較三種收費模式。
+
+v2 → v3（整合 04-gtm 研究）：
+- 付費首單 CAC 上修：中位假設約 NT$1,000（04-gtm/demand-growth.md §3），保守 1,300／基準 900／樂觀 600。
+- 策略改以商家共同推廣為主，付費廣告占新用戶比例下修為 40%／30%／25%。
 """
 
 BLENDED_AOV = 1150  # 混合客單價，見 SERVICE_MIX
@@ -33,9 +37,9 @@ MODELS = {
 SCENARIOS = {
     # 活躍率、每活躍商家每月平台新客訂單、每月回頭客 App 預約、新客中屬平台新用戶比例、
     # 新用戶中付費廣告取得比例、CAC、付費訂閱滲透率（C 模式）
-    "保守": dict(active=0.45, new_orders=5,  return_orders=4,  first_ever=0.70, paid=0.6, cac=450, sub_rate=0.10),
-    "基準": dict(active=0.60, new_orders=10, return_orders=12, first_ever=0.55, paid=0.5, cac=300, sub_rate=0.25),
-    "樂觀": dict(active=0.70, new_orders=18, return_orders=25, first_ever=0.45, paid=0.4, cac=220, sub_rate=0.40),
+    "保守": dict(active=0.45, new_orders=5,  return_orders=4,  first_ever=0.70, paid=0.4, cac=1300, sub_rate=0.10),
+    "基準": dict(active=0.60, new_orders=10, return_orders=12, first_ever=0.55, paid=0.3, cac=900, sub_rate=0.25),
+    "樂觀": dict(active=0.70, new_orders=18, return_orders=25, first_ever=0.45, paid=0.25, cac=600, sub_rate=0.40),
 }
 
 MERCHANTS = [30, 100, 300, 1000, 5000, 10000]
