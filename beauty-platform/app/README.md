@@ -3,9 +3,9 @@
 | 資料夾 | 內容 |
 |---|---|
 | `supabase/migrations/` | 資料庫結構與預約核心（依檔名順序套用到 Supabase） |
-| `supabase/tests/` | 自動測試（23 項，含 50 人同時搶同一時段的壓力測試） |
+| `supabase/tests/` | 自動測試（24 項，含 50 人同時搶同一時段的壓力測試） |
 | `supabase/local/` | 本機測試用的 Supabase 模擬層（正式環境不要執行） |
-| `mobile/` | iOS／Android App（React Native + Expo）— 下一段落 |
+| `mobile/` | iOS／Android App（React Native + Expo），見 `mobile/README.md` |
 
 ## 跑測試（開發者用）
 

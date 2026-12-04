@@ -189,3 +189,15 @@ test('「起價」不得超過基本價 2 倍，且必須寫加價條件；不�
      values ($1,'hair_color','染髮',120,'from',2000,3500,'過肩長髮 +500、及腰 +1500') returning *`, [S.org.id]);
   assert.equal(ok.price_type, 'from');
 });
+
+test('管理：刪除整個店家會連帶刪除成員；但不能單獨移除唯一的老闆', async () => {
+  const db = await freshDb('bp_test_admin');
+  try {
+    const S = await seedSoloStylist(db, { name: 'Del' });
+    await expectError(db.sql(`delete from memberships where id = $1`, [S.membership.id]), 'ORG_NEEDS_OWNER');
+    await db.sql(`delete from bookings where org_id = $1`, [S.org.id]);
+    await db.sql(`delete from organizations where id = $1`, [S.org.id]);
+    const [{ n }] = await db.sql(`select count(*)::int n from memberships where org_id = $1`, [S.org.id]);
+    assert.equal(n, 0);
+  } finally { await db.close(); }
+});
