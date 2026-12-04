@@ -97,12 +97,12 @@ test('線下客人登記會占位，平台預約無法撞單', async () => {
   await expectError(book(u, t), 'SLOT_TAKEN');
 });
 
-test('成交費：平台新客收 15%，熟客 0%，專屬連結 0%', async () => {
+test('成交費：平台新客收 20%（上限 500），熟客 0%，專屬連結 0%', async () => {
   const u = await db.newUser('fee');
   const [b1] = await book(u, await taipei(db, 7, '11:00'));
   assert.equal(b1.is_new_client, true);
-  assert.equal(b1.platform_fee_bps, 1500);
-  assert.equal(Number(b1.platform_fee_amount), 180);
+  assert.equal(b1.platform_fee_bps, 2000);
+  assert.equal(Number(b1.platform_fee_amount), 240);
   assert.equal(b1.platform_fee_waived, true, '種子期內免收');
   const [b2] = await book(u, await taipei(db, 8, '11:00'));
   assert.equal(b2.is_new_client, false, '第二次預約同一店家 = 熟客');
@@ -112,6 +112,12 @@ test('成交費：平台新客收 15%，熟客 0%，專屬連結 0%', async () =
   assert.equal(Number(b3.platform_fee_amount), 0);
   const [b4] = await book(v, await taipei(db, 10, '11:00'));
   assert.equal(Number(b4.platform_fee_amount), 0, '從專屬連結來的客人，之後在 App 內預約也是熟客');
+  // 高單價：NT$4,000 × 20% = 800 → 上限 500
+  const [big] = await db.as(S.owner, `insert into services(org_id, category_code, name, duration_min, price_min) values ($1,'nail_gel_solid','高階凝膠',60,4000) returning *`, [S.org.id]);
+  await db.as(S.owner, `insert into staff_services(membership_id, service_id) values ($1, $2)`, [S.membership.id, big.id]);
+  const w = await db.newUser('bigspender');
+  const [b5] = await book(w, await taipei(db, 14, '11:00'), { service: big.id });
+  assert.equal(Number(b5.platform_fee_amount), 500, '單筆上限 NT$500');
 });
 
 test('消費者取消：依政策計算退款比例並釋放時段', async () => {

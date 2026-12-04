@@ -18,8 +18,8 @@ create table public.platform_settings (
   updated_by uuid
 );
 insert into public.platform_settings(key, value) values
-  ('new_client_fee_bps', '1500'),          -- 平台新客成交費 15%（待創辦人最終確認）
-  ('new_client_fee_cap', 'null'),          -- 單筆上限（null = 不設上限）
+  ('new_client_fee_bps', '2000'),          -- 平台新客成交費 20%（平台建議值，創辦人可調整）
+  ('new_client_fee_cap', '500'),           -- 單筆上限 NT$500
   ('fee_free_until', '"2027-12-31T23:59:59+08:00"'), -- 種子期免成交費截止（上線後依實際日期調整）
   ('hold_ttl_minutes', '10'),
   ('request_ttl_minutes', '30'),

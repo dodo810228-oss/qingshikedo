@@ -20,6 +20,6 @@ cd supabase && npm install && npm test
 - **防重複預約**：`booking_allocations` 的 exclusion constraint 以「人」為鍵，同一位設計師即使在兩家店也不可能被重複預約。
 - **所有預約寫入只能透過 RPC**（`create_booking`、`provider_respond`、`cancel_booking`…），函式內重新驗證權限；資料表本身不開放直接寫入。
 - **RLS**：預設拒絕；公開資料只經由 `public_locations`、`public_providers` 兩個安全檢視。私人工作室不公開門牌，公開座標偏移 300–500 公尺。
-- **成交費**：平台帶來的新客 15%（`platform_settings.new_client_fee_bps`），熟客、專屬連結客、線下登記 0%；種子期免收（`fee_free_until`）。
+- **成交費**：平台帶來的新客 20%、單筆上限 NT$500（`platform_settings`），熟客、專屬連結客、線下登記 0%；種子期免收（`fee_free_until`）。
 - **空檔新鮮度**：7 天沒確認班表自動改為「需確認」。
 - 與 `07-tech/data-model.md` 的差異：MVP 先不做 `service_variants`（不同長度、款式直接建成不同服務）、`resources`（座位資源）與金流表，資料結構保留擴充空間。
