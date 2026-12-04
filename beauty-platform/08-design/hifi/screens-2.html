@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>高保真 UI 第二批</title>
+<link rel="stylesheet" href="fonts/noto/400.css"><link rel="stylesheet" href="fonts/noto/500.css"><link rel="stylesheet" href="fonts/noto/700.css">
+<link rel="stylesheet" href="fonts/inter/400.css"><link rel="stylesheet" href="fonts/inter/500.css"><link rel="stylesheet" href="fonts/inter/600.css"><link rel="stylesheet" href="fonts/inter/700.css">
+<link rel="stylesheet" href="style.css">
+<style>
+.collage{position:absolute;top:0;left:0;right:0;height:470px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:0 6px;transform:rotate(-6deg) scale(1.18);transform-origin:50% 0;margin-top:-30px}
+.collage .c{display:flex;flex-direction:column;gap:6px}
+.collage img{width:100%;border-radius:14px;object-fit:cover}
+.fade{position:absolute;left:0;right:0;top:250px;height:240px;background:linear-gradient(180deg,rgba(251,249,246,0),var(--bg) 85%)}
+.sso{height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:600}
+.sso.apple{background:var(--ink);color:#fff}
+.sso.g{background:var(--surface);border:1px solid var(--line)}
+.segc{display:flex;background:var(--sunken);border-radius:12px;padding:3px;margin:14px 20px 0}
+.segc span{flex:1;height:34px;border-radius:9px;display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--ink2)}
+.segc span.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.bk{margin:12px 20px 0;background:var(--surface);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.bk .im{height:120px;position:relative}
+.bk .im img{width:100%;height:100%;object-fit:cover}
+.bk .im .st{position:absolute;left:12px;bottom:12px;height:26px;padding:0 10px;border-radius:13px;background:rgba(255,255,255,.95);font-size:12px;font-weight:700;color:var(--sage);display:flex;align-items:center;gap:4px}
+.bk .bd{padding:14px 16px}
+.bk .bd .when{font:700 17px var(--font)}
+.bk .bd .what{font-size:13.5px;color:var(--ink2);margin-top:3px}
+.bk .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.hist{display:flex;gap:12px;align-items:center;padding:12px 20px}
+.hist img{width:54px;height:54px;border-radius:12px;object-fit:cover}
+.hist .x{flex:1}
+.hist .x b{font-size:15px}
+.hist .x span{display:block;font-size:12.5px;color:var(--ink2);margin-top:2px}
+.small-btn{height:34px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:13.5px;font-weight:600;display:flex;align-items:center}
+.small-btn.pri{background:var(--clay);color:#fff;border-color:var(--clay)}
+.list{margin:12px 20px 0;background:var(--surface);border-radius:16px;box-shadow:var(--shadow)}
+.li{display:flex;align-items:center;gap:14px;padding:15px 16px;font-size:15px}
+.li+.li{border-top:1px solid var(--line)}
+.li svg.i{color:var(--ink2)}
+.li .r{margin-left:auto;color:var(--ink3);font-size:13px;display:flex;align-items:center;gap:4px}
+.switch{margin:16px 20px 0;border-radius:18px;padding:16px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:14px}
+.switch .ic2{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.12);display:grid;place-items:center}
+.switch b{font-size:16px}
+.switch span{display:block;font-size:12.5px;color:rgba(255,255,255,.65);margin-top:2px}
+.prog{display:flex;gap:4px;padding:0 20px;margin-top:6px}
+.prog i{flex:1;height:4px;border-radius:2px;background:var(--line)}
+.prog i.on{background:var(--clay)}
+.role{margin:12px 20px 0;padding:18px;border-radius:18px;background:var(--surface);border:1.5px solid var(--line);display:flex;gap:14px;align-items:flex-start}
+.role.on{border-color:var(--clay);background:#FFFBF8}
+.role .ic2{width:46px;height:46px;border-radius:14px;background:var(--sunken);display:grid;place-items:center;flex:none}
+.role.on .ic2{background:var(--clay-soft);color:var(--clay)}
+.role b{font-size:16.5px}
+.role p{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.55}
+.radio{width:22px;height:22px;border-radius:11px;border:2px solid var(--line);margin-left:auto;flex:none}
+.radio.on{border:7px solid var(--clay)}
+.scan{margin:16px 20px 0;height:200px;border-radius:18px;overflow:hidden;position:relative;background:#2a2622}
+.scan .menu{position:absolute;inset:22px 50px;background:#F7F1E6;border-radius:6px;transform:rotate(-3deg);padding:16px 18px;font-size:11px;color:#3b3026;line-height:2;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.scan .menu b{font-size:13px;display:block;margin-bottom:2px}
+.scan .frame{position:absolute;inset:14px 40px;border:2px solid rgba(255,255,255,.85);border-radius:10px}
+.scan .tag{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);height:28px;padding:0 12px;border-radius:14px;background:rgba(255,255,255,.95);font-size:12px;font-weight:700;display:flex;align-items:center;gap:5px;color:var(--sage);white-space:nowrap}
+.aiv{margin:14px 20px 0;background:var(--surface);border-radius:16px;box-shadow:var(--shadow)}
+.aiv .hd{display:flex;align-items:center;gap:6px;padding:12px 16px;font-size:13px;font-weight:600;color:var(--clay);border-bottom:1px solid var(--line)}
+.aiv .it{display:flex;align-items:center;padding:12px 16px;gap:10px}
+.aiv .it+.it{border-top:1px solid var(--line)}
+.aiv .it b{font-size:15px}
+.aiv .it span{font-size:12.5px;color:var(--ink2);display:block;margin-top:1px}
+.aiv .it .pr{margin-left:auto;font:600 15px Inter}
+.cb{width:22px;height:22px;border-radius:7px;background:var(--sage);display:grid !important;place-items:center;color:#fff !important;flex:none;margin:0 !important}
+.cb svg{width:14px;height:14px;stroke-width:2.6}
+.cal-h{display:flex;padding:0 20px;gap:6px;margin-top:12px}
+.cal-h div{flex:1;text-align:center;padding:6px 0;border-radius:12px}
+.cal-h small{display:block;font-size:11px;color:var(--ink2)}
+.cal-h b{font:600 16px Inter}
+.cal-h .on{background:var(--ink);color:#fff}
+.cal-h .on small{color:rgba(255,255,255,.7)}
+.daygrid{position:relative;margin:14px 20px 0;height:520px}
+.hr{position:absolute;left:0;right:0;border-top:1px solid var(--line);font:500 11px Inter;color:var(--ink3)}
+.hr span{position:absolute;top:-8px;left:0;background:var(--bg);padding-right:6px}
+.ev{position:absolute;left:46px;right:0;border-radius:10px;padding:8px 10px;font-size:12.5px;overflow:hidden}
+.ev b{font-size:13.5px;display:block}
+.ev.cl{background:var(--clay-soft);border-left:3px solid var(--clay)}
+.ev.gr{background:var(--sunken);border-left:3px solid #C9BFB3}
+.ev.fr{background:var(--sage-soft);border-left:3px solid var(--sage);border-style:solid}
+.ev.req{background:var(--amber-soft);border-left:3px solid #D6A54A}
+.now{position:absolute;left:40px;right:0;height:2px;background:var(--clay)}
+.now:before{content:"";position:absolute;left:-4px;top:-4px;width:10px;height:10px;border-radius:5px;background:var(--clay)}
+.upl{margin:10px 20px 0;height:330px;border-radius:18px;overflow:hidden;position:relative}
+.upl img{width:100%;height:100%;object-fit:cover}
+.thumbs{display:flex;gap:8px;padding:0 20px;margin-top:10px}
+.thumbs img,.thumbs div{width:56px;height:56px;border-radius:10px;object-fit:cover}
+.thumbs div{border:1.5px dashed #CFC6BB;display:grid;place-items:center;color:var(--ink2)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;padding:0 20px;margin-top:10px}
+.tg{height:30px;padding:0 11px;border-radius:15px;background:var(--surface);border:1px solid var(--line);font-size:13px;display:flex;align-items:center;gap:4px}
+.tg.ai{border-color:#E9C9B9;background:#FFF8F4;color:var(--clay)}
+.lbl{font-size:13px;font-weight:600;color:var(--ink2);padding:0 20px;margin-top:18px}
+.rev{margin:14px 20px 0;background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:18px}
+.stars{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.stars svg{width:36px;height:36px}
+.ta{margin-top:14px;min-height:96px;border-radius:12px;background:var(--sunken);padding:12px;font-size:14px;color:var(--ink);line-height:1.6}
+.qk{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.money{margin:14px 20px 0;padding:20px;border-radius:20px;background:var(--surface);box-shadow:var(--shadow)}
+.bars{display:flex;align-items:flex-end;gap:10px;height:110px;margin-top:16px}
+.bars div{flex:1;border-radius:6px 6px 3px 3px;background:#EBDCD2;position:relative}
+.bars div.on{background:var(--clay)}
+.bars small{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:11px;color:var(--ink3)}
+</style>
+</head>
+<body>
+<div class="board">
+
+<!-- C8 歡迎登入 -->
+<div><div class="phone" id="t1"><div class="scroll">
+  <div class="collage">
+    <div class="c"><img src="img/1604654894610-df63bc536371.jpg" style="height:190px"><img src="img/1562322140-8baeececf3df.jpg" style="height:150px"></div>
+    <div class="c" style="margin-top:40px"><img src="img/1522337360788-8b13dee7a37e.jpg" style="height:160px"><img src="img/1610992015732-2449b76344bc.jpg" style="height:180px"></div>
+    <div class="c"><img src="img/1487412947147-5cebf100ffc2.jpg" style="height:150px"><img src="img/1634449571010-02389ed0f9b0.jpg" style="height:190px"></div>
+  </div>
+  <div class="fade"></div>
+  <div class="sb" style="position:absolute;top:0;left:0;right:0"><span>9:41</span><div class="island"></div><span class="ic" data-sb></span></div>
+  <div style="position:absolute;left:24px;right:24px;bottom:40px">
+    <div style="font:700 13px Inter;letter-spacing:3px;color:var(--clay)">LOGO</div>
+    <div class="h1" style="font-size:31px;margin-top:10px">看到喜歡的作品，<br>就約得到。</div>
+    <div class="sub" style="font-size:15px;margin-top:10px;line-height:1.6">新竹的美髮、美甲、美睫設計師，<br>今天誰有空，一眼就知道。</div>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:26px">
+      <div class="sso apple"><svg width="18" height="20" viewBox="0 0 17 20" fill="#fff"><path d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM11.5 3c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>使用 Apple 繼續</div>
+      <div class="sso g"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-4z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20H24v8h11.3c-.8 2.2-2.2 4.1-4.1 5.6l6.2 5.2C41 35.4 44 30.1 44 24c0-1.3-.1-2.7-.4-4z"/></svg>使用 Google 繼續</div>
+      <div class="sso g"><i data-i="phone" style="width:19px;height:19px"></i>使用手機號碼</div>
+    </div>
+    <div class="note" style="text-align:center;margin-top:16px;font-size:11.5px">繼續即表示同意服務條款與隱私權政策</div>
+  </div>
+  <div class="home-ind"></div>
+</div></div><div class="caption"><b>⑧ 歡迎／登入</b>：第一眼就是作品牆，說明 App 是做什麼的；登入可選 Apple、Google 或手機號碼。「LOGO」的位置等品牌名稱定了再換上。</div></div>
+
+<!-- C9 預約紀錄 -->
+<div><div class="phone" id="t2"><div class="scroll">
+  <div class="sb"><span>9:41</span><div class="island"></div><span class="ic" data-sb></span></div>
+  <div class="pad" style="margin-top:6px"><div class="h1">預約</div></div>
+  <div class="segc"><span class="on">即將到來</span><span>歷史紀錄</span></div>
+  <div class="bk"><div class="im"><img src="img/1604654894610-df63bc536371.jpg"><span class="st"><i data-i="check" style="width:13px;height:13px;stroke-width:2.6"></i>已確認</span></div>
+    <div class="bd"><div class="when">今天 15:30 · 還有 2 小時</div><div class="what">單色凝膠（手）· Mika Chen · 東區關新路</div>
+    <div class="row2"><div class="act"><i data-i="nav"></i>導航</div><div class="act"><i data-i="chat"></i>訊息</div></div></div></div>
+  <div class="bk" style="box-shadow:none;border:1px solid var(--line)"><div class="bd" style="display:flex;gap:12px;align-items:center"><img src="img/1634449571010-02389ed0f9b0.jpg" style="width:54px;height:54px;border-radius:12px;object-fit:cover"><div style="flex:1"><div style="font-size:15px;font-weight:700">12/11（四）19:00</div><div class="what" style="margin-top:2px">洗髮＋頭皮按摩 · 光合 Hair</div></div><span class="pill warn">等待確認</span></div></div>
+  <div class="pad sec-h" style="margin-top:26px"><div class="h2" style="font-size:17px">再約一次</div></div>
+  <div class="hist"><img src="img/1562322140-8baeececf3df.jpg"><div class="x"><b>Ruby · 光合 Hair</b><span>剪髮＋吹整 · 上次 10/28 · 約 6 週前</span></div><span class="small-btn pri">再約</span></div>
+  <div class="hist"><img src="img/1487412947147-5cebf100ffc2.jpg"><div class="x"><b>Lash 室 · 小柔</b><span>補睫 · 上次 11/20</span></div><span class="small-btn">再約</span></div>
+  <div class="tabbar"><div class="tab"><i data-i="sun"></i>今天</div><div class="tab"><i data-i="compass"></i>探索</div><div class="tab on"><i data-i="cal"></i>預約<span class="dot"></span></div><div class="tab"><i data-i="chat"></i>收件匣</div><div class="tab"><i data-i="user"></i>我的</div></div>
+  <div class="home-ind"></div>
+</div></div><div class="caption"><b>⑨ 預約</b>：最近的一筆放最大，導航、訊息一鍵就到；下方「再約一次」依照上次消費的時間主動提醒，培養回訪習慣。</div></div>
+
+<!-- C10 留評價 -->
+<div><div class="phone" id="t3"><div class="scroll">
+  <div class="sb"><span>9:41</span><div class="island"></div><span class="ic" data-sb></span></div>
+  <div class="topbar"><i data-i="x"></i><span class="t">留下評價</span><span style="width:22px"></span></div>
+  <div class="rev" style="text-align:center"><img src="img/1494790108377-be9c29b29330.jpg" style="width:64px;height:64px;border-radius:32px;object-fit:cover"><div style="font-size:17px;font-weight:700;margin-top:8px">這次的單色凝膠還滿意嗎？</div><div class="sub" style="margin-top:3px">Mika Chen · 12/4（四）</div>
+    <div class="stars"><i data-i="star" style="color:var(--clay)"></i><i data-i="star" style="color:var(--clay)"></i><i data-i="star" style="color:var(--clay)"></i><i data-i="star" style="color:var(--clay)"></i><i data-i="star" style="color:var(--clay)"></i></div>
+    <div class="qk" style="justify-content:center"><span class="chip on">準時</span><span class="chip on">細心</span><span class="chip">價格透明</span><span class="chip on">做工精緻</span><span class="chip">環境舒服</span></div>
+    <div class="ta" style="text-align:left">顏色跟參考圖幾乎一樣，邊緣很乾淨，下次還會再來！</div>
+  </div>
+  <div class="lbl">加上作品照（選填）</div>
+  <div class="thumbs"><img src="img/1610992015732-2449b76344bc.jpg"><div><i data-i="camera"></i></div></div>
+  <div class="note" style="padding:0 20px;margin-top:10px">只有完成預約的人才能評價。照片僅在你同意時公開。</div>
+  <div class="cta" style="display:block"><div class="btn block">送出評價</div></div>
+</div></div><div class="caption"><b>⑩ 留評價</b>：服務結束後推播邀請；用快速標籤降低填寫門檻。只有實際完成的預約可以評價，避免灌假評論。</div></div>
+
+<!-- C11 我的 -->
+<div><div class="phone" id="t4"><div class="scroll">
+  <div class="sb"><span>9:41</span><div class="island"></div><span class="ic" data-sb></span></div>
+  <div class="pad" style="margin-top:10px;display:flex;align-items:center;gap:14px"><img src="img/1438761681033-6461ffad8d80.jpg" style="width:62px;height:62px;border-radius:31px;object-fit:cover"><div style="flex:1"><div style="font-size:21px;font-weight:700">Doris</div><div class="sub">0912-***-678</div></div><i data-i="right" style="color:var(--ink3)"></i></div>
+  <div class="switch"><div class="ic2"><i data-i="swap"></i></div><div style="flex:1"><b>切換到業者模式</b><span>Mika 手繪美甲 · 今天 2 筆待處理</span></div><i data-i="right" style="color:rgba(255,255,255,.6)"></i></div>
+  <div class="list"><div class="li"><i data-i="heart"></i>收藏的作品<span class="r">24<i data-i="right" style="width:16px;height:16px"></i></span></div><div class="li"><i data-i="person"></i>追蹤的設計師<span class="r">6<i data-i="right" style="width:16px;height:16px"></i></span></div><div class="li"><i data-i="starO"></i>我的評價<span class="r"><i data-i="right" style="width:16px;height:16px"></i></span></div></div>
+  <div class="list"><div class="li"><i data-i="card"></i>付款方式<span class="r"><i data-i="right" style="width:16px;height:16px"></i></span></div><div class="li"><i data-i="bell"></i>通知設定<span class="r"><i data-i="right" style="width:16px;height:16px"></i></span></div><div class="li"><i data-i="help"></i>客服與問題回報<span class="r"><i data-i="right" style="width:16px;height:16px"></i></span></div><div class="li"><i data-i="gear"></i>帳號與隱私<span class="r"><i data-i="right" style="width:16px;height:16px"></i></span></div></div>
+  <div class="tabbar"><div class="tab"><i data-i="sun"></i>今天</div><div class="tab"><i data-i="compass"></i>探索</div><div class="tab"><i data-i="cal"></i>預約</div><div class="tab"><i data-i="chat"></i>收件匣</div><div class="tab on"><i data-i="user"></i>我的<span class="dot"></span></div></div>
+  <div class="home-ind"></div>
+</div></div><div class="caption"><b>⑪ 我的</b>：「切換到業者模式」放在最顯眼的位置，不用重新登入。還不是業者的人，這張卡片會顯示「成為業者，免費開始接單」。</div></div>
+
+<!-- P8 業者申請 選身分 -->
+<div><div class="phone" id="t5"><div class="scroll">
+  <div class="sb"><span>9:41</span><div class="island"></div><span class="ic" data-sb></span></div>
+  <div class="topbar"><i data-i="x"></i><span class="t" style="font-size:15px;color:var(--ink2);font-weight:500">1 / 6</span><span style="width:22px"></span></div>
+  <div class="prog"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="pad" style="margin-top:22px"><div class="h1" style="font-size:26px">你是哪一種業者？</div><div class="sub" style="margin-top:6px;font-size:14px">之後還能再新增其他身分</div></div>
+  <div class="role on"><div class="ic2"><i data-i="person"></i></div><div><b>獨立設計師</b><p>個人工作室、租椅、自由接案。自己接單、自己管行程。</p></div><span class="radio on"></span></div>
+  <div class="role"><div class="ic2"><i data-i="store"></i></div><div><b>店家老闆／管理者</b><p>有實體店面，可以邀請設計師加入、管理排班與多家分店。</p></div><span class="radio"></span></div>
+  <div class="role"><div class="ic2"><i data-i="scissors"></i></div><div><b>店內設計師</b><p>在店裡工作。輸入店家給你的邀請碼，建立自己的作品頁。</p></div><span class="radio"></span></div>
+  <div class="note" style="padding:0 24px;margin-top:18px;display:flex;gap:8px"><i data-i="clock" style="width:16px;height:16px;margin-top:2px"></i>完成設定大約 8 分鐘。審核通過前，你的頁面不會公開。</div>
+  <div class="cta" style="display:block;border:0;background:transparent"><div class="btn block">繼續</div></div>
+</div></div><div class="caption"><b>⑫ 業者申請・選身分</b>：三種身分講清楚差別，同一個帳號之後可以再加其他身分（例如老闆也是設計師）。</div></div>
+
+<!-- P9 AI 拍價目表 -->
+<div><div class="phone" id="t6"><div class="scroll">
+  <div class="sb"><span>9:41</span><div class="island"></div><span class="ic" data-sb></span></div>
+  <div class="topbar"><i data-i="back"></i><span class="t" style="font-size:15px;color:var(--ink2);font-weight:500">3 / 6</span><span class="link">手動輸入</span></div>
+  <div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+  <div class="pad" style="margin-top:18px"><div class="h1" style="font-size:24px">拍一下你的價目表</div><div class="sub" style="margin-top:6px;font-size:14px">我們幫你自動建立服務，你只要確認</div></div>
+  <div class="scan"><div class="menu"><b>MIKA NAIL 價目</b>單色凝膠 ………… 1200<br>卸甲＋保養 ……… 600<br>造型凝膠 ………… 1800 起<br>延甲（每指）……… 150</div><div class="frame"></div><span class="tag"><i data-i="check" style="width:14px;height:14px;stroke-width:2.6"></i>辨識完成 · 4 項服務</span></div>
+  <div class="aiv"><div class="hd"><i data-i="sparkle" style="width:16px;height:16px"></i>請確認以下內容</div>
+    <div class="it"><span class="cb"><i data-i="check"></i></span><div><b>單色凝膠</b><span>60 分鐘 · 即時預約</span></div><span class="pr">$1,200</span></div>
+    <div class="it"><span class="cb"><i data-i="check"></i></span><div><b>卸甲＋保養</b><span>40 分鐘 · 即時預約</span></div><span class="pr">$600</span></div>
+    <div class="it"><span class="cb"><i data-i="check"></i></span><div><b>造型凝膠</b><span>120 分鐘 · 需確認款式</span></div><span class="pr">$1,800 起</span></div>
+  </div>
+  <div class="cta" style="display:block;border:0;background:transparent"><div class="btn block">確認 3 項服務</div></div>
+</div></div><div class="caption"><b>⑬ 上架・AI 拍價目表</b>：在店家現場最花時間的就是輸入服務，拍一張照片就能建好草稿；時長和預約方式自動帶入建議值，業者逐項確認後才會發布。</div></div>
+
+<!-- P10 行事曆 -->
+<div><div class="phone" id="t7"><div class="scroll">
+  <div class="sb"><span>9:41</span><div class="island"></div><span class="ic" data-sb></span></div>
+  <div class="pad" style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><div class="h1" style="font-size:24px">12 月</div><div style="display:flex;gap:8px"><span class="chip">我</span><span class="chip">全店</span><div class="iconbtn" style="width:34px;height:34px"><i data-i="plus" style="width:18px;height:18px"></i></div></div></div>
+  <div class="cal-h"><div><small>一</small><b>1</b></div><div><small>二</small><b>2</b></div><div><small>三</small><b>3</b></div><div class="on"><small>四</small><b>4</b></div><div><small>五</small><b>5</b></div><div><small>六</small><b>6</b></div><div><small>日</small><b>7</b></div></div>
+  <div class="daygrid">
+    <div class="hr" style="top:0"><span>11:00</span></div><div class="hr" style="top:80px"><span>12:00</span></div><div class="hr" style="top:160px"><span>13:00</span></div><div class="hr" style="top:240px"><span>14:00</span></div><div class="hr" style="top:320px"><span>15:00</span></div><div class="hr" style="top:400px"><span>16:00</span></div><div class="hr" style="top:480px"><span>17:00</span></div>
+    <div class="ev gr" style="top:4px;height:72px"><b>王小姐 · 造型凝膠</b>11:00–12:00 · 熟客 · 現場登記</div>
+    <div class="ev cl" style="top:164px;height:112px"><b>張小姐 · 延甲＋造型</b>13:00–14:30 · 平台新客 · 已付訂金</div>
+    <div class="ev gr" style="top:284px;height:24px;padding:4px 10px">休息</div>
+    <div class="ev cl" style="top:364px;height:76px"><b>林小姐 · 單色凝膠</b>15:30–16:30 · 平台新客</div>
+    <div class="ev fr" style="top:484px;height:34px;padding:7px 10px;border:none;border-left:3px dashed var(--sage)"><b style="color:var(--sage);font-size:12.5px">17:00 後空檔 · 已釋出</b></div>
+    <div class="now" style="top:328px"></div>
+  </div>
+  <div class="tabbar"><div class="tab"><i data-i="sun"></i>今日</div><div class="tab on"><i data-i="cal"></i>行事曆<span class="dot"></span></div><div class="tab"><i data-i="inbox"></i>收件匣</div><div class="tab"><i data-i="grid"></i>作品</div><div class="tab"><i data-i="menu"></i>更多</div></div>
+  <div class="home-ind"></div>
+</div></div><div class="caption"><b>⑭ 業者・行事曆</b>：平台客人、現場或 LINE 來的客人、休息時間都在同一張行事曆，避免撞單。長按空白處就能新增線下預約；可切換「我」或「全店」。</div></div>
+
+<!-- P11 作品上傳 -->
+<div><div class="phone" id="t8"><div class="scroll">
+  <div class="sb"><span>9:41</span><div class="island"></div><span class="ic" data-sb></span></div>
+  <div class="topbar"><i data-i="x"></i><span class="t">新增作品</span><span class="link" style="color:var(--clay);font-weight:700">發布</span></div>
+  <div class="upl"><img src="img/1632345031435-8727f6897d53.jpg"></div>
+  <div class="thumbs"><img src="img/1632345031435-8727f6897d53.jpg" style="outline:2px solid var(--clay);outline-offset:2px"><img src="img/1610992015732-2449b76344bc.jpg"><div><i data-i="plus"></i></div></div>
+  <div class="lbl" style="display:flex;align-items:center;gap:5px"><i data-i="sparkle" style="width:15px;height:15px;color:var(--clay)"></i>自動標籤（點一下可移除）</div>
+  <div class="tags"><span class="tg ai">美甲</span><span class="tg ai">裸色</span><span class="tg ai">貓眼</span><span class="tg ai">短甲</span><span class="tg">＋ 新增</span></div>
+  <div class="lbl">連結到服務</div>
+  <div class="list" style="margin-top:8px"><div class="li"><img src="img/1604654894610-df63bc536371.jpg" style="width:34px;height:34px;border-radius:8px;object-fit:cover">造型凝膠<span class="r">$1,800 起<i data-i="right" style="width:16px;height:16px"></i></span></div></div>
+  <div class="note" style="padding:0 20px;margin-top:12px;display:flex;gap:8px;align-items:center"><span class="cb" style="width:18px;height:18px;border-radius:5px"><i data-i="check" style="width:12px;height:12px"></i></span>這是我本人／本店的作品</div>
+</div></div><div class="caption"><b>⑮ 作品上傳</b>：選照片 → AI 自動貼標籤 → 連結服務 → 發布，目標 30 秒內完成。作品連到服務後，消費者看到就能直接約。</div></div>
+
+<!-- P12 營收 -->
+<div><div class="phone" id="t9"><div class="scroll">
+  <div class="sb"><span>9:41</span><div class="island"></div><span class="ic" data-sb></span></div>
+  <div class="topbar"><i data-i="back"></i><span class="t">營收</span><span style="width:22px"></span></div>
+  <div class="segc"><span>本週</span><span class="on">本月</span><span>今年</span></div>
+  <div class="money"><div class="sub">12 月營收</div><div style="font:700 34px Inter;margin-top:4px;letter-spacing:-.5px">$84,600</div><div style="font-size:13px;color:var(--sage);font-weight:600;margin-top:2px">比 11 月同期 +18%</div>
+    <div class="bars"><div style="height:45%"><small>11/7</small></div><div style="height:62%"><small>11/14</small></div><div style="height:55%"><small>11/21</small></div><div style="height:70%"><small>11/28</small></div><div class="on" style="height:88%"><small>本週</small></div></div></div>
+  <div class="list" style="margin-top:34px">
+    <div class="li" style="flex-direction:column;align-items:stretch;gap:10px">
+      <div style="display:flex;justify-content:space-between"><span class="k" style="color:var(--ink2)">熟客（0% 手續費）</span><b class="num">$61,200</b></div>
+      <div style="display:flex;justify-content:space-between"><span style="color:var(--ink2)">平台帶來的新客</span><b class="num">$23,400</b></div>
+      <div style="display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px"><span style="color:var(--ink2)">平台成交費（新客 15%）</span><b class="num" style="color:var(--clay)">−$3,510</b></div>
+    </div></div>
+  <div class="list"><div class="li"><i data-i="card"></i><div><div style="font-size:15px">下次撥款 12/10</div><div class="note">綠界 · 中國信託 ****5678</div></div><span class="r" style="color:var(--ink);font:600 15px Inter">$18,240</span></div></div>
+</div></div><div class="caption"><b>⑯ 業者・營收</b>：熟客和平台新客分開列，業者一眼就看得出「平台幫我多賺多少、收了多少」，抽成規則透明，避免反感。</div></div>
+
+</div>
+<script src="ui.js"></script>
+</body>
+</html>
